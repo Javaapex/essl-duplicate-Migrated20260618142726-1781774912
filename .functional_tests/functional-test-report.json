@@ -1,0 +1,394 @@
+{
+  "jobId": "default",
+  "status": "ready",
+  "applicationProfile": {
+    "applicationType": "HTML_UI",
+    "frameworkSignals": {
+      "springBoot": true,
+      "restController": true,
+      "mvcController": false,
+      "uiFramework": "HTML",
+      "hasUi": true,
+      "legacyEnterprise": false,
+      "openApiSpec": null,
+      "springBootPackage": "com.example.project"
+    },
+    "recommendedFunctionalTools": [
+      "SELENIUM"
+    ],
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/all",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "GET",
+        "path": "/get",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "GET",
+        "path": "/profile",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "POST",
+        "path": "/add",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "PUT",
+        "path": "/update",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "DELETE",
+        "path": "/delete",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      }
+    ],
+    "uiRoutes": [
+      {
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "spa_route",
+        "component": "LoginPage"
+      },
+      {
+        "route": "/profile",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "component": "ProfilePage"
+      },
+      {
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "component": "RegistrationPage"
+      }
+    ],
+    "runtime": {
+      "requiresServerStartup": true,
+      "defaultPort": 8080,
+      "allocatedPort": 58836,
+      "baseUrl": "http://localhost:58836"
+    }
+  },
+  "testPlan": {
+    "strategy": "source_analyzed_functional_tests",
+    "planning": {
+      "mode": "deterministic_source_analysis",
+      "llmEnhanced": false,
+      "schemaVersion": "functional-test-plan.v3",
+      "endpointsDetected": 6,
+      "uiRoutesDetected": 3,
+      "pagesAnalyzed": 6,
+      "message": "Generated from deep source analysis: 6 API endpoint(s), 3 UI route(s), 6 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+      "llmProvider": "offline"
+    },
+    "tests": [
+      {
+        "name": "Verify / displays heading Sign in to your account",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Sign in to your account"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Enter email\"]",
+            "value": "test@example.com"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Enter password\"]",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Login\"), input[type=submit], button[type=submit]"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          }
+        ],
+        "component": "LoginPage"
+      },
+      {
+        "name": "Submit empty form on / shows validation error",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Login\"), input[type=submit], button[type=submit]"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "component": "LoginPage"
+      },
+      {
+        "name": "Verify /profile displays heading Profile Information",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/profile",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/profile"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Profile Information"
+          }
+        ],
+        "component": "ProfilePage"
+      },
+      {
+        "name": "Verify /register displays heading Registration",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Registration"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Firstname\"]",
+            "value": "Firstname"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Lastname\"]",
+            "value": "Lastname"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Email\"]",
+            "value": "test@example.com"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Password\"]",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Birthdate\"]",
+            "value": "2026-01-15"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Phone\"]",
+            "value": "Phone"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Address\"]",
+            "value": "Address"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Register\"), input[type=submit], button[type=submit]"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "a[href*='/']"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "a[href*='/']"
+          }
+        ],
+        "component": "RegistrationPage"
+      },
+      {
+        "name": "Submit empty form on /register shows validation error",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Register\"), input[type=submit], button[type=submit]"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "component": "RegistrationPage"
+      }
+    ]
+  },
+  "generatedFiles": [
+    "selenium/src/test/java/GeneratedSeleniumFunctionalTest.java",
+    "selenium/pom.xml"
+  ],
+  "runtime": {
+    "status": "ready",
+    "executionMode": "external_validation",
+    "containerRequired": false,
+    "containerAvailable": false,
+    "containerBinary": null,
+    "appStartCommand": "java -jar target/*.jar --server.port=57387",
+    "runnerCommands": [
+      {
+        "tool": "SELENIUM",
+        "command": "docker run --rm -p 4444:4444 selenium/standalone-chrome"
+      }
+    ],
+    "baseUrl": "http://localhost:57387",
+    "containerBaseUrl": "http://host.docker.internal:57387",
+    "message": "External validation mode \u2014 the application will be built, started on a dynamic port, and real test runners will execute against the live app."
+  },
+  "execution": {
+    "status": "skipped",
+    "message": "External validation (static_file_server server on http://localhost:58836): 0 tests run, 0 passed, 0 failed.",
+    "startup": {
+      "required": true,
+      "started": true,
+      "port": 58836,
+      "baseUrl": "http://localhost:58836",
+      "server_type": "static_file_server",
+      "serving_dir": "C:\\migrations\\migration_job_copies\\10047999f3a846d689d07f983456c36c-original\\frontend\\build",
+      "message": "Static file server started on port 58836 serving frontend\\build"
+    },
+    "runners": [
+      {
+        "tool": "SELENIUM",
+        "cmd": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/c",
+          "C:\\Users\\Afzal\\.m2\\wrapper\\dists\\apache-maven-3.9.11-bin\\6mqf5t809d9geo83kj4ttckcbc\\apache-maven-3.9.11\\bin\\mvn.cmd",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 3.709,
+        "output": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] -----< com.javaapex.functional:javaapex-selenium-functional-tests >-----\r\n[INFO] Building javaapex-selenium-functional-tests 1.0.0\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.3.1:resources (default-resources) @ javaapex-selenium-functional-tests ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\workspace_restores\\4d6f52b7-1edb-496c-a772-d5c61512a042\\tests-20260618-092658-60de52f4\\.functional_tests\\selenium\\src\\main\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.13.0:compile (default-compile) @ javaapex-selenium-functional-tests ---\r\n[INFO] No sources to compile\r\n[INFO] \r\n[INFO] --- resources:3.3.1:testResources (default-testResources) @ javaapex-selenium-functional-tests ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\workspace_restores\\4d6f52b7-1edb-496c-a772-d5c61512a042\\tests-20260618-092658-60de52f4\\.functional_tests\\selenium\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ javaapex-selenium-functional-tests ---\r\n[INFO] Recompiling the module because of changed source code.\r\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\test-classes\r\n[INFO] -------------------------------------------------------------\r\n[WARNING] COMPILATION WARNING : \r\n[INFO] -------------------------------------------------------------\r\n[WARNING] location of system modules is not set in conjunction with -source 17\n  not setting the location of system modules may lead to class files that cannot run on JDK 17\n    --release 17 is recommended instead of -source 17 -target 17 because it sets the location of system modules automatically\r\n[INFO] 1 warning\r\n[INFO] -------------------------------------------------------------\r\n[INFO] -------------------------------------------------------------\r\n[ERROR] COMPILATION ERROR : \r\n[INFO] -------------------------------------------------------------\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[84,74] ')' or ',' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[84,80] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[84,101] not a statement\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[84,107] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[130,74] ')' or ',' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[130,80] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[130,101] not a statement\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[130,107] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[255,74] ')' or ',' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[255,80] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[255,101] not a statement\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[255,107] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,74] ')' or ',' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,80] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,101] not a statement\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,107] ';' expected\r\n[INFO] 16 errors \r\n[INFO] -------------------------------------------------------------\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  1.767 s\r\n[INFO] Finished at: 2026-06-18T14:58:29+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:testCompile (default-testCompile) on project javaapex-selenium-functional-tests: Compilation failure: Compilation failure: \r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[84,74] ')' or ',' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[84,80] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[84,101] not a statement\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[84,107] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[130,74] ')' or ',' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[130,80] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[130,101] not a statement\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[130,107] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[255,74] ')' or ',' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[255,80] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[255,101] not a statement\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[255,107] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,74] ')' or ',' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,80] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,101] not a statement\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,107] ';' expected\r\n[ERROR] -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "output_tail": "nctionalTest.java:[305,74] ')' or ',' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,80] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,101] not a statement\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,107] ';' expected\r\n[ERROR] -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "selenium"
+      }
+    ],
+    "tests_run": 0,
+    "tests_passed": 0,
+    "tests_failed": 0,
+    "execution_mode": "external_validation",
+    "base_url": "http://localhost:58836",
+    "server_type": "static_file_server"
+  },
+  "executionDetails": {
+    "status": "skipped",
+    "tests_run": 0,
+    "tests_passed": 0,
+    "tests_failed": 0,
+    "message": "External validation (static_file_server server on http://localhost:58836): 0 tests run, 0 passed, 0 failed.",
+    "runners": [
+      {
+        "tool": "SELENIUM",
+        "cmd": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/c",
+          "C:\\Users\\Afzal\\.m2\\wrapper\\dists\\apache-maven-3.9.11-bin\\6mqf5t809d9geo83kj4ttckcbc\\apache-maven-3.9.11\\bin\\mvn.cmd",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 3.709,
+        "output": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] -----< com.javaapex.functional:javaapex-selenium-functional-tests >-----\r\n[INFO] Building javaapex-selenium-functional-tests 1.0.0\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.3.1:resources (default-resources) @ javaapex-selenium-functional-tests ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\workspace_restores\\4d6f52b7-1edb-496c-a772-d5c61512a042\\tests-20260618-092658-60de52f4\\.functional_tests\\selenium\\src\\main\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.13.0:compile (default-compile) @ javaapex-selenium-functional-tests ---\r\n[INFO] No sources to compile\r\n[INFO] \r\n[INFO] --- resources:3.3.1:testResources (default-testResources) @ javaapex-selenium-functional-tests ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\workspace_restores\\4d6f52b7-1edb-496c-a772-d5c61512a042\\tests-20260618-092658-60de52f4\\.functional_tests\\selenium\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ javaapex-selenium-functional-tests ---\r\n[INFO] Recompiling the module because of changed source code.\r\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\test-classes\r\n[INFO] -------------------------------------------------------------\r\n[WARNING] COMPILATION WARNING : \r\n[INFO] -------------------------------------------------------------\r\n[WARNING] location of system modules is not set in conjunction with -source 17\n  not setting the location of system modules may lead to class files that cannot run on JDK 17\n    --release 17 is recommended instead of -source 17 -target 17 because it sets the location of system modules automatically\r\n[INFO] 1 warning\r\n[INFO] -------------------------------------------------------------\r\n[INFO] -------------------------------------------------------------\r\n[ERROR] COMPILATION ERROR : \r\n[INFO] -------------------------------------------------------------\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[84,74] ')' or ',' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[84,80] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[84,101] not a statement\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[84,107] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[130,74] ')' or ',' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[130,80] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[130,101] not a statement\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[130,107] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[255,74] ')' or ',' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[255,80] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[255,101] not a statement\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[255,107] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,74] ')' or ',' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,80] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,101] not a statement\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,107] ';' expected\r\n[INFO] 16 errors \r\n[INFO] -------------------------------------------------------------\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  1.767 s\r\n[INFO] Finished at: 2026-06-18T14:58:29+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:testCompile (default-testCompile) on project javaapex-selenium-functional-tests: Compilation failure: Compilation failure: \r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[84,74] ')' or ',' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[84,80] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[84,101] not a statement\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[84,107] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[130,74] ')' or ',' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[130,80] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[130,101] not a statement\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[130,107] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[255,74] ')' or ',' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[255,80] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[255,101] not a statement\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[255,107] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,74] ')' or ',' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,80] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,101] not a statement\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,107] ';' expected\r\n[ERROR] -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "output_tail": "nctionalTest.java:[305,74] ')' or ',' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,80] ';' expected\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,101] not a statement\r\n[ERROR] /C:/migrations/workspace_restores/4d6f52b7-1edb-496c-a772-d5c61512a042/tests-20260618-092658-60de52f4/.functional_tests/selenium/src/test/java/GeneratedSeleniumFunctionalTest.java:[305,107] ';' expected\r\n[ERROR] -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "selenium"
+      }
+    ]
+  }
+}
